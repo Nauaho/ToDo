@@ -37,6 +37,8 @@ namespace ToDo.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTask(int id, UpdateTask updateTaskDto)
         {
+            if (updateTaskDto.Description == null && updateTaskDto.Title == null && updateTaskDto.IsDone == null)
+                return NoContent();
             try
             {
                 return Ok(await _taskService.UpdateTaskAsync(id, updateTaskDto));

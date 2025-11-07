@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		docker-compose.yml = docker-compose.yml
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDo.Tests", "ToDo.Tests\ToDo.Tests.csproj", "{B5ACA1C8-1406-4D29-9245-ABF5797A4243}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,5 +19,9 @@ Global
 		{2C4B58A8-059C-4451-ABD6-9F5E1F29B064}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2C4B58A8-059C-4451-ABD6-9F5E1F29B064}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2C4B58A8-059C-4451-ABD6-9F5E1F29B064}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5ACA1C8-1406-4D29-9245-ABF5797A4243}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5ACA1C8-1406-4D29-9245-ABF5797A4243}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5ACA1C8-1406-4D29-9245-ABF5797A4243}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5ACA1C8-1406-4D29-9245-ABF5797A4243}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
