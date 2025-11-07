@@ -5,6 +5,10 @@ namespace ToDo.Data;
 public class ToDoDbContext : DbContext, IToDoDbContext
 {
     public DbSet<Models.Task> Tasks { get; set; }
+    public Task<int> SaveChangesAsync()
+    {
+        return base.SaveChangesAsync();
+    }
 
     public ToDoDbContext(DbContextOptions<ToDoDbContext> options)
         : base(options) {}
