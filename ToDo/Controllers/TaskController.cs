@@ -4,7 +4,7 @@ using ToDo.Services;
 
 namespace ToDo.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/tasks")]
     [ApiController]
     public class TaskController : ControllerBase
     {

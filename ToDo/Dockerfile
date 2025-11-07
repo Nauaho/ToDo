@@ -1,15 +1,17 @@
-﻿FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
+﻿FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 WORKDIR /app
-EXPOSE 80
-EXPOSE 443
+EXPOSE 8080
+ENV ASPNETCORE_URLS=http://+:8080
 
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
-ARG BUILD_CONFIGURATION=Release
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Development
 WORKDIR /src
-COPY ["ToDo/ToDo.csproj", "ToDo/"]
-RUN dotnet restore "ToDo/ToDo.csproj"
+
+COPY ["ToDo.csproj", "./"]
+RUN dotnet restore "ToDo.csproj"
+
 COPY . .
-WORKDIR "/src/ToDo"
+WORKDIR "/src"
 RUN dotnet build "ToDo.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
