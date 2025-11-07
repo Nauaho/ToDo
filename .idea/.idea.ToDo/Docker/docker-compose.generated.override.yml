@@ -1,0 +1,21 @@
+# This is a generated file. Not intended for manual editing.
+version: "3.8"
+services:
+  backend:
+    build:
+      context: "D:\\projects\\ToDo\\ToDo"
+      dockerfile: "Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/ToDo.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "todo:dev"
+    ports: []
+    volumes:
+    - "C:\\Users\\nazar\\.nuget\\packages:/root/.nuget/packages"
+    - "D:\\projects\\ToDo\\ToDo:/app:rw"
+    - "D:\\projects\\ToDo:/src:rw"
+    working_dir: "/app"

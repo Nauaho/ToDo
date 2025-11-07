@@ -1,0 +1,7 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=b609a912_002Df0cc_002D4f18_002D86a8_002D2a1fa4d1729e/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="UpdateTaskAsync_ShouldThrowKeyNotFoundException_WhenTaskDoesntExist" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::B5ACA1C8-1406-4D29-9245-ABF5797A4243::net8.0::ToDo.Tests.TaskServiceTests.UpdateTaskAsync_ShouldThrowKeyNotFoundException_WhenTaskDoesntExist&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::B5ACA1C8-1406-4D29-9245-ABF5797A4243::net8.0::ToDo.Tests.TaskServiceTests.UpdateTaskAsync_ShouldUpdateFields_WhenDtoFieldsAreNotNull&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
