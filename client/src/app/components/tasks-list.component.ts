@@ -8,6 +8,14 @@ import { TaskForm } from './task-form.component';
   selector: 'task-list',
   standalone: true,
   styles: `
+  .task-info:hover{
+    cursor: pointer;
+      
+  }
+  .task-info{
+    flex: 1;
+    width: 500px;
+  }
   .todo-list {
     width: 600px;
     margin: 2rem auto;
@@ -26,6 +34,14 @@ import { TaskForm } from './task-form.component';
     flex-direction: column;
   }
 
+  .todo-item {
+    display: flex;           
+    align-items: center;    
+    justify-content: space-between; 
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+  } 
+
   .todo-title {
     font-weight: bold;
     margin-bottom: 0.5rem;
@@ -38,7 +54,16 @@ import { TaskForm } from './task-form.component';
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    margin: 5px 0 0 0;
+    max-width: 50%;
   }
+  
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
   `,
   template: `
     @defer (on immediate){ @if(tasks().length === 0) {
@@ -48,10 +73,10 @@ import { TaskForm } from './task-form.component';
       @for(task of tasks(); track task.id){
       <li>
         <div class="todo-item">
-          <div routerLink="{{ task.id }}">
-            <p>
+          <div routerLink="{{ task.id }}" class="task-info">
+            <h3 class="title">
               <b>{{ task.title }}</b>
-            </p>
+            </h3>
             <p class="todo-description">{{ task.description }}</p>
           </div>
           <input type="checkbox" [checked]="task.isDone" (change)="onDone(task.id, !task.isDone)" />
