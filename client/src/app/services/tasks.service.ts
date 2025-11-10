@@ -68,6 +68,9 @@ export class TasksService {
     return this._http.put<Task>(`${this.apiUrl}/${id}`, patch).subscribe({
       next: (task) => {
         this._currentTaskSignal.set(task);
+        this._tasksSignal.update((tasks) =>
+          tasks.map((t) => (t.id === task.id ? { ...t, ...patch } : t))
+        );
         this.loadingSignal.set(false);
       },
       error: (err) => {
@@ -91,5 +94,9 @@ export class TasksService {
         this.loadingSignal.set(false);
       },
     });
+  }
+
+  setIsDone(id: number, status: boolean) {
+    return this.update(id, { isDone: status });
   }
 }

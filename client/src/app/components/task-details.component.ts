@@ -16,6 +16,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
           <button (click)="onSave()">Save</button>
           }
         </div>
+        <input
+          type="checkbox"
+          [checked]="this.task()?.isDone"
+          (change)="onDone(task()!.id, !task()!.isDone)"
+        />
         <fieldset [disabled]="!editMode">
           <h1><input formControlName="title" type="text" /></h1>
           <textarea
@@ -74,5 +79,9 @@ export class TaskDetails {
       isDone: false,
     });
     this.editMode = false;
+  }
+
+  onDone(id: number, status: boolean) {
+    this.tasksService.setIsDone(id, status);
   }
 }

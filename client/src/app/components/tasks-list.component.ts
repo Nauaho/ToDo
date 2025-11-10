@@ -47,11 +47,14 @@ import { TaskForm } from './task-form.component';
     <ul class="todo-list">
       @for(task of tasks(); track task.id){
       <li>
-        <div routerLink="{{ task.id }}" class="todo-item">
-          <p>
-            <b>{{ task.title }}</b>
-          </p>
-          <p class="todo-description">{{ task.description }}</p>
+        <div class="todo-item">
+          <div routerLink="{{ task.id }}">
+            <p>
+              <b>{{ task.title }}</b>
+            </p>
+            <p class="todo-description">{{ task.description }}</p>
+          </div>
+          <input type="checkbox" [checked]="task.isDone" (change)="onDone(task.id, !task.isDone)" />
         </div>
       </li>
       }
@@ -69,5 +72,9 @@ export class TaskList implements OnInit {
 
   ngOnInit(): void {
     this.tasksService.loadAll();
+  }
+
+  onDone(id: number, status: boolean) {
+    this.tasksService.setIsDone(id, status);
   }
 }
