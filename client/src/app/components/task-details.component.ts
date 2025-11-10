@@ -19,7 +19,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
         <div class="checkbox-container">
           <input
             type="checkbox"
-            [checked]="this.task()?.isDone"
+            formControlName="isDone"
             (change)="onDone(task()!.id, !task()!.isDone)"
           />
           <label>Done</label>
@@ -147,6 +147,7 @@ export class TaskDetails {
   taskFormGroup = new FormGroup({
     title: new FormControl(this.task()?.title, Validators.required),
     description: new FormControl(this.task()?.description, Validators.maxLength(4000)),
+    isDone: new FormControl(this.task()?.isDone),
   });
 
   editMode = false;
@@ -156,6 +157,7 @@ export class TaskDetails {
       this.taskFormGroup.reset({
         title: this.task()?.title,
         description: this.task()?.description,
+        isDone: this.task()?.isDone,
       })
     );
   }
@@ -172,6 +174,7 @@ export class TaskDetails {
     this.taskFormGroup.reset({
       title: this.task()?.title,
       description: this.task()?.description,
+      isDone: this.task()?.isDone,
     });
     this.editMode = false;
   }
@@ -180,7 +183,7 @@ export class TaskDetails {
     this.tasksService.update(this.taskId, {
       title: this.taskFormGroup.value.title ?? undefined,
       description: this.taskFormGroup.value.description ?? undefined,
-      isDone: false,
+      isDone: this.taskFormGroup.value.isDone ?? undefined,
     });
     this.editMode = false;
   }
