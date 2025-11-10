@@ -14,13 +14,13 @@ namespace ToDo.Controllers
         {
             _taskService = taskService;
         }
-        
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<GetTask>>> GetTasks()
         {
             return Ok(await _taskService.ListTasksAsync());
         }
-        
+
         [HttpGet("{id}")]
         public async Task<ActionResult<GetTask>> GetTask(int id)
         {
@@ -33,7 +33,7 @@ namespace ToDo.Controllers
 
             return Ok(task);
         }
-        
+
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTask(int id, UpdateTask updateTaskDto)
         {
@@ -48,14 +48,14 @@ namespace ToDo.Controllers
                 return NotFound();
             }
         }
-        
+
         [HttpPost]
         public async Task<ActionResult<GetTask>> PostTask(CreateTask createTaskDto)
         {
             var newTask = await _taskService.CreateTaskAsync(createTaskDto);
             return Created($"/tasks/{newTask.Id}", newTask);
         }
-        
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteTask(int id)
         {
@@ -64,6 +64,6 @@ namespace ToDo.Controllers
                 return NoContent();
             return NotFound();
         }
-        
+
     }
 }
